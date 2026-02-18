@@ -1,7 +1,7 @@
 #!/bin/bash
 #update file hosts with blacklist
 
-set -x
+#set -x
 set -u 
 #set -e
 
@@ -11,16 +11,20 @@ SCRIPT_DIR=/home/andrea/projects/dnsmasq_blocklist_optimizer
 #trap 'rm -rf -- "$TMPDIR"' EXIT
 
 pushd $TMPDIR
-# download list of lists to download
+# download list of lists to download (currently 503 unavailable)
 # wget -q https://v.firebog.net/hosts/lists.php?type=tick -O urls.txt
 #  gets actual files in parallel (8 transfers at the same time)
 # xargs -P 8 --arg-file=urls.txt wget -q &
+#
+# see also
+# https://github.com/openwrt/packages/blob/master/net/adblock/files/README.md
+# 
+#
 # in the meantime download other lists
 wget -q https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts &
 wget -q https://www.github.developerdan.com/hosts/lists/ads-and-tracking-extended.txt &
 
 # https://firebog.net/
-
 wget -q https://v.firebog.net/hosts/Easyprivacy.txt & 
 wget -q https://v.firebog.net/hosts/Prigent-Ads.txt & 
 wget -q https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.2o7Net/hosts &
