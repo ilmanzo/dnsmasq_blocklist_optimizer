@@ -8,7 +8,7 @@ set -u
 TMPDIR="$(mktemp -d)"
 #SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 SCRIPT_DIR=/home/andrea/projects/dnsmasq_blocklist_optimizer
-#trap 'rm -rf -- "$TMPDIR"' EXIT
+trap 'rm -rf -- "$TMPDIR"' EXIT
 
 pushd $TMPDIR
 # download list of lists to download (currently 503 unavailable)
